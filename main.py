@@ -2,6 +2,8 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 from db import init_db, add_task, list_tasks, mark_done, delete_task
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -9,6 +11,10 @@ async def lifespan(app: FastAPI):
     yield
 
 app = FastAPI(lifespan=lifespan)
+app.mount("/static", StaticFiles(directory="static"), name="static")
+@app.get("/")
+def serve_frontend():
+    return FileResponse("/static/index.html")
 
 class TaskCreate(BaseModel):
     title: str
