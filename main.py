@@ -14,7 +14,7 @@ app = FastAPI(lifespan=lifespan)
 app.mount("/static", StaticFiles(directory="static"), name="static")
 @app.get("/")
 def serve_frontend():
-    return FileResponse("/static/index.html")
+    return FileResponse("static/index.html")
 
 class TaskCreate(BaseModel):
     title: str

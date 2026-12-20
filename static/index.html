@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <link rel="stylesheet" href="/static/style.css">
+        <title>Task Manager</title>
+    </head>
+    <body>
+        <form id="task-form">
+        <input id="title-input" type="text" require placeholder="Нова задача...">
+            <label for="priority-select">Пріорітет</label>
+            <select id="priority-select" name="priority">
+                <option value="LOW">Низький</option>
+                <option value="MEDIUM" selected>Середній</option>
+                <option value="HIGH">Високий</option>
+            </select>
+            <button type="sumbit">Додати</button>
+        </form>
+
+        <ul id="task-list"></ul>
+    </body>
+    <script src="/static/app.js" defer></script>
+</html>
